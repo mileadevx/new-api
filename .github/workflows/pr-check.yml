@@ -11,7 +11,7 @@ on:
 
 jobs:
   pr-quality:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: peakoss/anti-slop@v0.2.1
         with:
