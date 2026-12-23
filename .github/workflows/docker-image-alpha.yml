@@ -108,7 +108,7 @@ jobs:
   create_manifests:
     name: Create multi-arch manifests (Docker Hub + GHCR)
     needs: [build_single_arch]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       packages: write
       contents: read

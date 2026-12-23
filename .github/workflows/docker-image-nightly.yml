@@ -77,7 +77,7 @@ jobs:
   create_manifests:
     name: Create multi-arch manifests (Docker Hub)
     needs: [build_single_arch]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Check out (shallow)
