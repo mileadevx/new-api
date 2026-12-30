@@ -15,7 +15,7 @@ jobs:
         # os: [macos-latest, windows-latest]
         os: [windows-latest]
 
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     defaults:
       run:
         shell: bash
@@ -123,7 +123,7 @@ jobs:
 
   release:
     needs: build
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
       contents: write
